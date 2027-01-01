@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gqai.local/schemas/effects/object-selection-glow-1.json",
+  "title": "OBJECT_SELECTION_GLOW@1 parameters",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["target"],
+  "properties": {
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "bbox_norm"],
+      "properties": {
+        "type": {"const": "first_frame_bbox"},
+        "bbox_norm": {
+          "type": "array", "minItems": 4, "maxItems": 4,
+          "prefixItems": [
+            {"type": "number", "minimum": 0, "maximum": 1},
+            {"type": "number", "minimum": 0, "maximum": 1},
+            {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+            {"type": "number", "exclusiveMinimum": 0, "maximum": 1}
+          ]
+        }
+      }
+    },
+    "matte_artifact_uri": {"type": "string", "minLength": 1},
+    "background_mode": {"enum": ["original", "transparent"]},
+    "color": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"},
+    "rim_width_px": {"type": "number", "minimum": 1, "maximum": 32},
+    "rim_strength": {"type": "number", "minimum": 0, "maximum": 5},
+    "glow_radius_px": {"type": "number", "minimum": 1, "maximum": 96},
+    "glow_strength": {"type": "number", "minimum": 0, "maximum": 5},
+    "opacity": {"type": "number", "minimum": 0, "maximum": 1}
+  }
+}

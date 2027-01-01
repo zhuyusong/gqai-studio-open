@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aperture.local/schemas/aperture-matte-artifact-0.1.json",
+  "title": "Aperture Matte Artifact 0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "source_video", "target", "format", "producer", "policy", "frames"],
+  "properties": {
+    "schema": {"const": "aperture-matte-artifact-0.1"},
+    "source_video": {
+      "type": "object",
+      "required": ["sha256", "width", "height", "fps", "frame_count", "frame_contract"],
+      "properties": {
+        "sha256": {"type": "string", "pattern": "^[0-9a-fA-F]{64}$"},
+        "width": {"type": "integer", "minimum": 1},
+        "height": {"type": "integer", "minimum": 1},
+        "fps": {
+          "type": "object",
+          "required": ["numerator", "denominator"],
+          "properties": {
+            "numerator": {"type": "integer", "minimum": 1},
+            "denominator": {"type": "integer", "minimum": 1}
+          }
+        },
+        "frame_count": {"type": "integer", "minimum": 1},
+        "frame_contract": {"const": "zero-based half-open [start, end)"}
+      }
+    },
+    "target": {
+      "type": "object",
+      "required": ["type", "frame_index", "bbox_norm"],
+      "properties": {
+        "type": {"const": "first_frame_bbox"},
+        "frame_index": {"const": 0},
+        "bbox_norm": {
+          "type": "array", "minItems": 4, "maxItems": 4,
+          "prefixItems": [
+            {"type": "number", "minimum": 0, "maximum": 1},
+            {"type": "number", "minimum": 0, "maximum": 1},
+            {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+            {"type": "number", "exclusiveMinimum": 0, "maximum": 1}
+          ]
+        }
+      }
+    },
+    "format": {
+      "type": "object",
+      "required": ["container", "pixel_format", "semantics", "filename_pattern"],
+      "properties": {
+        "container": {"const": "png_sequence"},
+        "pixel_format": {"const": "gray8"},
+        "semantics": {"const": "0=background,255=target"},
+        "filename_pattern": {"const": "masks/frame-%06d.png"}
+      }
+    },
+    "producer": {"type": "object", "required": ["runtime", "version", "provider", "provider_version"]},
+    "policy": {
+      "type": "object", "required": ["measurement_only", "selects_effects"],
+      "properties": {"measurement_only": {"const": true}, "selects_effects": {"const": false}}
+    },
+    "frames": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["frame_index", "timestamp_ms", "uri", "sha256", "status", "confidence"],
+        "properties": {
+          "frame_index": {"type": "integer", "minimum": 0},
+          "timestamp_ms": {"type": "integer", "minimum": 0},
+          "uri": {"type": "string", "pattern": "^masks/frame-[0-9]{6}\\.png$"},
+          "sha256": {"type": "string", "pattern": "^[0-9a-fA-F]{64}$"},
+          "status": {"enum": ["measured", "propagated", "fallback"]},
+          "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+        }
+      }
+    }
+  }
+}

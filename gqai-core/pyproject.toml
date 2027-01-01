@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gqai-core"
+version = "1.0.0"
+description = "MCP execution core for GQAI final-frame video plans"
+requires-python = ">=3.11"
+dependencies = [
+  "mcp>=1.12,<2",
+  "Pillow>=11,<13"
+]
+
+[project.scripts]
+gqai-core = "gqai_core.server:main"
+gqai-execute = "gqai_core.cli:main"
+gqai-studio = "gqai_core.studio:main"
+gqai-schedule = "gqai_core.scheduler:main"
+gqai-reproduce = "gqai_core.reproduction:main"
+gqai-color = "gqai_core.davinci:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+gqai_core = [
+  "fonts/*.otf",
+  "fonts/*.txt",
+  "fonts/*.json",
+  "backends/blender/*.json",
+  "backends/blender/*.py",
+  "backends/hyperframes/runtime/*.json",
+  "backends/hyperframes/runtime/*.js",
+  "backends/hyperframes/runtime/*.mjs",
+  "backends/hyperframes/runtime/*.css",
+  "backends/hyperframes/runtime/*.md",
+  "backends/remotion/runtime/*.json",
+  "backends/remotion/runtime/*.mjs",
+  "backends/remotion/runtime/*.jsx",
+]

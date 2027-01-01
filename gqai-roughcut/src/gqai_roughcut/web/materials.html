@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GQAI Studio · 素材库</title><link rel="stylesheet" href="/assets/styles.css"><link rel="stylesheet" href="/assets/materials.css"></head>
+<body><div class="app-shell">
+<header class="topbar"><div class="project-identity"><span class="live-dot"></span><div><strong>素材库</strong></div></div><a id="materialReturnLink" class="button button-light" href="/#source">前往制作台</a></header>
+<main class="materials-main">
+  <section class="materials-heading"><div><h1 id="materialHeading">我的素材</h1><p id="materialHeadingHint">像文件夹一样管理素材。导入制作台的素材会自动保存在这里。</p></div><label class="button button-dark material-import">＋ 导入素材<input id="materialFiles" type="file" multiple accept=".mp4,.mov,.mkv,.webm,.m4v,.avi,.png,.jpg,.jpeg,.webp,.gif,.mp3,.wav,.m4a,.aac,.flac,.ogg,.txt,.json,.srt,.vtt" hidden></label></section>
+  <section class="card materials-folder" id="materialDrop"><div class="materials-folder-heading"><span class="material-folder-icon" aria-hidden="true">▰</span><div><h2>全部素材</h2><p id="materialCount">正在读取…</p><p id="materialFolderPath" class="material-folder-path" data-i18n-ignore></p></div><button id="materialSettingsButton" class="button button-light">设置</button></div>
+    <div id="materialSelectionBar" class="material-selection-bar" hidden><label><input id="materialSelectAll" type="checkbox"> <span id="materialSelectAllLabel">全选视频</span></label><span id="materialSelectedCount"></span><button id="materialConfirmSelection" class="button button-dark">确认选择</button><a id="materialMixReturn" href="/feed-mix" hidden>返回信息流混剪</a></div>
+    <div class="materials-toolbar"><div id="materialFilters" class="material-filters" role="group" aria-label="素材类型"><button data-kind="all" class="active" aria-pressed="true">全部</button><button data-kind="video" aria-pressed="false">视频</button><button data-kind="image" aria-pressed="false">图片</button><button data-kind="audio" aria-pressed="false">音频</button><button data-kind="document" aria-pressed="false">文档</button></div><input id="materialSearch" type="search" aria-label="搜索素材" placeholder="搜索素材名称"></div>
+    <p id="materialStatus" class="material-status" role="status" aria-live="polite"></p><div id="materialGrid" class="material-grid"></div>
+    <div id="materialEmpty" class="material-empty" hidden><span aria-hidden="true">▱</span><h3 id="materialEmptyTitle">还没有素材</h3><p id="materialEmptyHint">点击导入素材，或把文件拖到这里。</p></div>
+  </section><p class="materials-help">素材保存在本机。视频单文件最多 4 GB，其他素材最多 20 MB。</p>
+</main></div>
+<dialog id="materialPreview" class="material-preview"><div class="material-preview-heading"><h2 id="materialPreviewName" data-i18n-ignore></h2><button id="closeMaterialPreview" class="button button-light">关闭</button></div><div id="materialPreviewBody"></div></dialog>
+<dialog id="materialSettings" class="material-settings"><form id="materialSettingsForm"><div class="material-preview-heading"><h2>素材库设置</h2><button id="closeMaterialSettings" type="button" class="button button-light">关闭</button></div><label for="materialFolderInput">素材文件夹</label><div class="material-folder-choice"><input id="materialFolderInput" type="text" required placeholder="选择本机素材文件夹" autocomplete="off" spellcheck="false"></div><p>素材库直接读取这个文件夹及其子文件夹。导入的素材保存在这里，切换文件夹不会移动或删除原文件。</p><p id="materialSettingsStatus" role="status" aria-live="polite"></p><button id="saveMaterialSettings" class="button button-dark" type="submit">保存设置</button></form></dialog>
+<script src="/assets/materials.js"></script></body></html>

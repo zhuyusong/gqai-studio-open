@@ -1,0 +1,13 @@
+{
+  "name": "gqai-remotion-runtime",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@remotion/bundler": "4.0.502",
+    "@remotion/renderer": "4.0.502",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "remotion": "4.0.502"
+  }
+}

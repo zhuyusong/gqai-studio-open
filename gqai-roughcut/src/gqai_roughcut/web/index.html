@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GQAI 剪辑工作台</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <strong>GQAI 剪辑工作台</strong>
+    <nav aria-label="剪辑工具">
+      <a class="button button-light" href="/materials">素材库</a>
+      <a class="button button-light" href="/feed-mix">批量混剪</a>
+    </nav>
+  </header>
+  <main class="editor" id="source">
+    <section class="card">
+      <h1>文本粗剪</h1>
+      <label class="field">导入视频<input id="source-file" type="file" accept="video/*,.mkv,.avi,.m4v"></label>
+      <label class="field">打开已有项目<select id="jobs"><option value="">选择项目</option></select></label>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+    <section id="project" class="card" hidden>
+      <h2 id="project-name"></h2>
+      <video id="source-video" controls playsinline preload="metadata"></video>
+      <label class="field" id="transcript-field">导入带时间戳的文稿
+        <input id="transcript" type="file" accept=".json,.srt">
+        <small>支持 Whisper JSON、带起止时间的 segments JSON 和 SRT。</small>
+      </label>
+      <div id="timeline" hidden>
+        <p id="summary"></p>
+        <div class="controls">
+          <button id="undo" type="button">撤销上一步</button>
+          <button id="preview" type="button">生成预览</button>
+          <button id="export" type="button" class="button-dark">导出成片</button>
+        </div>
+        <div id="result" hidden>
+          <video id="result-video" controls playsinline preload="metadata"></video>
+          <div id="downloads" class="controls"></div>
+        </div>
+        <h3>文稿片段</h3>
+        <div id="segments"></div>
+        <h3>自动剪点</h3>
+        <div id="cuts"></div>
+      </div>
+    </section>
+  </main>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

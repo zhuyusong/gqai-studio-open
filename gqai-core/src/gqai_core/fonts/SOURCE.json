@@ -1,0 +1,17 @@
+[
+  {
+    "name": "NotoSansCJKsc-Bold.otf",
+    "download_url": "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Bold.otf",
+    "sha": "ff4c0450e8a5bf0290fbb6013a72dc61a10e8e56"
+  },
+  {
+    "name": "NotoSansCJKsc-Medium.otf",
+    "download_url": "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Medium.otf",
+    "sha": "00b01dff38ff8d0a345c53d64a71bfcf9ec55522"
+  },
+  {
+    "name": "SourceHanSerifSC-Heavy.otf",
+    "download_url": "https://raw.githubusercontent.com/adobe-fonts/source-han-serif/release/OTF/SimplifiedChinese/SourceHanSerifSC-Heavy.otf",
+    "sha": "77b067e0765977c5f88579ab061b841cd71857a7"
+  }
+]

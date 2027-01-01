@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gqai.local/schemas/gqai-execution-table-1.0.json",
+  "title": "GQAI execution table 1.0",
+  "type": "object",
+  "required": ["schema", "project", "assets", "effects", "subtitles", "audio"],
+  "properties": {
+    "schema": {"const": "gqai-execution-table-1.0"},
+    "project": {
+      "type": "object",
+      "required": ["width", "height", "fps", "duration_frames", "frame_contract"],
+      "properties": {
+        "width": {"type": "integer", "minimum": 1},
+        "height": {"type": "integer", "minimum": 1},
+        "fps": {"type": "integer", "minimum": 1},
+        "duration_frames": {"type": "integer", "minimum": 1},
+        "frame_contract": {"const": "zero-based half-open [start, end)"}
+      }
+    },
+    "assets": {
+      "type": "object",
+      "required": ["base_video"],
+      "properties": {
+        "base_video": {
+          "type": "object",
+          "required": ["uri", "sha256"],
+          "properties": {
+            "uri": {"type": "string"},
+            "sha256": {"type": "string", "pattern": "^[0-9a-fA-F]{64}$"}
+          }
+        }
+      }
+    },
+    "effects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["effect_id", "range", "params"],
+        "properties": {
+          "event_id": {"type": "string", "minLength": 1},
+          "effect_id": {"type": "string", "minLength": 1},
+          "range": {
+            "type": "array",
+            "prefixItems": [
+              {"type": "integer", "minimum": 0},
+              {"type": "integer", "minimum": 1}
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "params": {"type": "object"}
+        }
+      }
+    },
+    "subtitles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["range", "text"],
+        "properties": {
+          "range": {
+            "type": "array",
+            "prefixItems": [
+              {"type": "integer", "minimum": 0},
+              {"type": "integer", "minimum": 1}
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "text": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "properties": {
+        "sfx_events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["trigger_frame", "duration_frames", "volume"],
+            "properties": {
+              "trigger_frame": {"type": "integer", "minimum": 0},
+              "duration_frames": {"type": "integer", "minimum": 1},
+              "volume": {"type": "number", "minimum": 0}
+            }
+          }
+        }
+      }
+    }
+  }
+}

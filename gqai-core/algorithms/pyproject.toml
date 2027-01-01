@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gqai-algorithms"
+version = "1.0.0"
+description = "Vision tracking and object matte algorithms used by gqai-core"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+  "mediapipe==0.10.35",
+  "onnxruntime-directml==1.24.4; platform_system == 'Windows'",
+  "onnxruntime==1.24.4; platform_system != 'Windows'",
+  "opencv-contrib-python==5.0.0.93",
+]
+
+[project.scripts]
+aperture-vision = "aperture_vision.cli:main"
+gqai-matte = "gqai_matte.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

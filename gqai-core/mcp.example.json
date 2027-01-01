@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "gqai-core": {
+      "command": "D:\\GQAI\\gqai-core\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "gqai_core.server"],
+      "env": {
+        "GQAI_WORKSPACE_ROOT": "D:\\GQAI-Workspace",
+        "GQAI_BLENDER": "D:\\GQAI-Runtime\\blender\\blender.exe"
+      }
+    }
+  }
+}

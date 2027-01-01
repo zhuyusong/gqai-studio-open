@@ -1,0 +1,16 @@
+{
+  "name": "gqai-hyperframes-runtime",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "animejs": "4.5.0",
+    "gl-transitions": "1.71.0",
+    "hyperframes": "0.8.51",
+    "lottie-web": "5.13.0",
+    "pixi-filters": "6.1.5",
+    "pixi.js": "8.21.0",
+    "playwright-core": "1.62.1",
+    "tsparticles": "4.4.0"
+  }
+}

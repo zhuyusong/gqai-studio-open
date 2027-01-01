@@ -1,0 +1,96 @@
+{
+  "schema": "gqai-composition-request-1.0",
+  "source": {
+    "uri": "../runtime/base.mp4",
+    "start_seconds": 0
+  },
+  "assets": {
+    "material_video": {
+      "uri": "../runtime/material.mp4",
+      "start_seconds": 0
+    }
+  },
+  "project": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "duration_frames": 450,
+    "frame_contract": "zero-based half-open [start, end)"
+  },
+  "effects": [
+    {
+      "effect_id": "LAYER_COMPOSITION@1",
+      "range": [0, 150],
+      "params": {
+        "background": "#101827",
+        "target": {"type": "first_frame_bbox", "bbox_norm": [0, 0, 1, 1]},
+        "layers": [
+          {"id": "background", "type": "video", "brightness": 0.72},
+          {
+            "id": "behind-title", "type": "text", "text": "文字穿人",
+            "font_size": 166, "color": "#FFE447", "stroke_color": "#372813", "stroke_width": 4,
+            "x": 0.5, "y": 0.32, "align": "center",
+            "keyframes": {
+              "x": [{"frame": 0, "value": -0.6}, {"frame": 36, "value": 0.5, "ease": "ease_out_cubic"}, {"frame": 112, "value": 0.5}, {"frame": 149, "value": 1.6, "ease": "smooth"}],
+              "y": [{"frame": 0, "value": 0.28}, {"frame": 70, "value": 0.38, "ease": "smooth"}, {"frame": 149, "value": 0.30, "ease": "smooth"}]
+            }
+          },
+          {"id": "foreground", "type": "person"},
+          {"id": "label", "type": "text", "text": "01 / 文字穿人", "font_size": 30, "x": 0.06, "y": 0.05, "color": "#FFFFFF", "stroke_width": 4},
+          {"id": "caption", "type": "text", "text": "原视频 → 动态文字 → 人物前景", "font_size": 25, "x": 0.5, "y": 0.91, "align": "center", "color": "#FFFFFF", "stroke_width": 4}
+        ]
+      }
+    },
+    {
+      "effect_id": "LAYER_COMPOSITION@1",
+      "range": [150, 300],
+      "params": {
+        "background": "#101827",
+        "layers": [
+          {"id": "background", "type": "video", "source": "material_video", "source_mode": "effect", "brightness": 0.82},
+          {"id": "background-title", "type": "text", "text": "动态\n画中画", "font_size": 105, "color": "#DDEBFF", "x": 0.07, "y": 0.30},
+          {
+            "id": "pip", "type": "group",
+            "keyframes": {
+              "scale": [{"frame": 0, "value": 1}, {"frame": 36, "value": 0.46, "ease": "smooth"}, {"frame": 75, "value": 0.46}, {"frame": 114, "value": 0.56, "ease": "smooth"}, {"frame": 149, "value": 0.56}],
+              "x": [{"frame": 0, "value": 0}, {"frame": 36, "value": 0.49, "ease": "smooth"}, {"frame": 75, "value": 0.49}, {"frame": 114, "value": 0.08, "ease": "smooth"}, {"frame": 149, "value": 0.08}],
+              "y": [{"frame": 0, "value": 0}, {"frame": 36, "value": 0.12, "ease": "smooth"}, {"frame": 75, "value": 0.12}, {"frame": 114, "value": 0.36, "ease": "smooth"}, {"frame": 149, "value": 0.36}]
+            },
+            "children": [
+              {"id": "pip-video", "type": "video", "source": "base_video", "source_mode": "project", "radius": 34, "border_color": "#B4D7FF", "border_width": 10},
+              {"id": "pip-label", "type": "text", "text": "原口播人物 / 资料视频在底层", "font_size": 32, "x": 0.5, "y": 0.90, "align": "center", "color": "#FFFFFF", "stroke_width": 5}
+            ]
+          },
+          {"id": "label", "type": "text", "text": "02 / 动态画中画", "font_size": 30, "x": 0.06, "y": 0.05, "color": "#FFFFFF", "stroke_width": 4}
+        ]
+      }
+    },
+    {
+      "effect_id": "LAYER_COMPOSITION@1",
+      "range": [300, 450],
+      "params": {
+        "background": "#101827",
+        "target": {"type": "first_frame_bbox", "bbox_norm": [0, 0, 1, 1]},
+        "layers": [
+          {"id": "accent", "type": "rect", "x": 0.82, "y": 0.18, "width": 0.015, "height": 0.45, "color": "#FFD447"},
+          {
+            "id": "title", "type": "text", "text": "人物高亮\n缓慢缩小\n移到左下角", "font_size": 60, "color": "#FFE447", "x": 0.09, "y": 0.20,
+            "keyframes": {"opacity": [{"frame": 0, "value": 0}, {"frame": 60, "value": 1, "ease": "smooth"}]}
+          },
+          {
+            "id": "person-group", "type": "group",
+            "keyframes": {
+              "scale": [{"frame": 0, "value": 1}, {"frame": 15, "value": 1}, {"frame": 135, "value": 0.48, "ease": "smooth"}, {"frame": 149, "value": 0.48}],
+              "x": [{"frame": 0, "value": 0}, {"frame": 15, "value": 0}, {"frame": 135, "value": 0.025, "ease": "smooth"}, {"frame": 149, "value": 0.025}],
+              "y": [{"frame": 0, "value": 0}, {"frame": 15, "value": 0}, {"frame": 135, "value": 0.49, "ease": "smooth"}, {"frame": 149, "value": 0.49}]
+            },
+            "children": [
+              {"id": "person", "type": "person", "glow": {"color": "#FFD447", "rim_width": 7, "blur": 24, "strength": 1}}
+            ]
+          },
+          {"id": "label", "type": "text", "text": "03 / 人物高亮 · 左下角", "font_size": 30, "x": 0.06, "y": 0.05, "color": "#FFFFFF", "stroke_width": 4}
+        ]
+      }
+    }
+  ]
+}

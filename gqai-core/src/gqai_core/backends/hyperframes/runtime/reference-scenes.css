@@ -1,0 +1,231 @@
+@font-face {
+  font-family: "GQAI New Youth";
+  src: local("新青年体"), local("Xin Qing Nian Ti"), local("XinQingNianTi");
+  font-style: normal;
+  font-weight: 400 1000;
+}
+
+.gqai-scene-overlay {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  font-family: "GQAI New Youth", system-ui, sans-serif;
+  z-index: 26;
+}
+
+.gqai-scene-caption {
+  position: absolute;
+  left: 50%;
+  bottom: 18%;
+  width: 88%;
+  transform: translateX(-50%);
+  color: var(--scene-accent, #ef6f91);
+  font-size: clamp(18px, 7.2vw, 88px);
+  font-weight: 950;
+  line-height: 1.18;
+  letter-spacing: .01em;
+  text-align: center;
+  white-space: pre-line;
+  -webkit-text-stroke: max(2px, .065em) var(--scene-outline, #fff8f4);
+  paint-order: stroke fill;
+  text-shadow: 0 .08em .08em rgba(82, 25, 43, .28);
+  filter: drop-shadow(0 .08em .05em rgba(0, 0, 0, .16));
+}
+
+.gqai-scene-caption--top {
+  top: 5%;
+  bottom: auto;
+  width: 92%;
+  font-size: clamp(20px, 7.8vw, 96px);
+  color: #fff;
+  -webkit-text-stroke-color: #111;
+  text-shadow: 0 .08em 0 #111;
+}
+
+.gqai-scene-line {
+  display: block;
+}
+
+.gqai-scene-snow-glyph {
+  position: relative;
+  display: inline-block;
+  transform-origin: 50% 60%;
+  will-change: transform, opacity, filter, color;
+  animation: gqai-scene-snow-drift 1850ms cubic-bezier(.16,.74,.22,1) both;
+}
+
+.gqai-scene-snow-glyph::before {
+  content: "✦";
+  position: absolute;
+  z-index: 2;
+  left: 58%;
+  top: -32%;
+  color: #eafcff;
+  font-family: system-ui, sans-serif;
+  font-size: .34em;
+  -webkit-text-stroke: 0;
+  text-shadow: 0 0 .35em #8de7ff;
+  pointer-events: none;
+  animation: gqai-scene-snow-spark 1850ms ease-out both;
+  animation-delay: inherit;
+  animation-play-state: inherit;
+}
+
+.gqai-scene-snow-glyph::after {
+  content: "·";
+  position: absolute;
+  z-index: 2;
+  right: 72%;
+  top: -8%;
+  color: #fff;
+  font-family: system-ui, sans-serif;
+  font-size: .62em;
+  -webkit-text-stroke: 0;
+  text-shadow: .24em .18em 0 #bfefff, -.12em .46em 0 rgba(255,255,255,.82);
+  pointer-events: none;
+  animation: gqai-scene-snow-specks 1850ms ease-out both;
+  animation-delay: inherit;
+  animation-play-state: inherit;
+}
+
+.gqai-scene-feather-wipe {
+  position: relative;
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.gqai-scene-feather-solid,
+.gqai-scene-feather-soft-edge {
+  display: block;
+  will-change: clip-path, opacity, filter;
+}
+
+.gqai-scene-feather-solid {
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+}
+
+.gqai-scene-feather-soft-edge {
+  position: absolute;
+  inset: 0;
+  filter: blur(5px);
+  opacity: 0;
+}
+
+.gqai-scene-particle {
+  position: absolute;
+  left: var(--x);
+  top: -12%;
+  color: var(--particle-color, #ffd7e4);
+  font-size: var(--size);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation-duration: var(--duration);
+  animation-delay: var(--delay);
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+  animation-play-state: paused;
+}
+
+.gqai-scene-particle--heart {
+  animation-name: gqai-scene-heart-fall;
+  text-shadow: 0 0 .35em currentColor;
+}
+
+.gqai-scene-particle--leaf {
+  animation-name: gqai-scene-leaf-fall;
+}
+
+.gqai-scene-cold-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20,70,112,.28), rgba(4,28,58,.2));
+  mix-blend-mode: color;
+  opacity: 0;
+}
+
+#gqai-subject-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 14;
+  pointer-events: none;
+  clip-path: ellipse(38% 58% at 54% 48%);
+  -webkit-mask-image: radial-gradient(ellipse 48% 68% at 54% 48%, #000 68%, transparent 100%);
+  mask-image: radial-gradient(ellipse 48% 68% at 54% 48%, #000 68%, transparent 100%);
+  filter: contrast(1.05) saturate(.86) brightness(1.03);
+  display: none;
+}
+
+#gqai-subject-video.gqai-subject-is-matte {
+  clip-path: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+@keyframes gqai-scene-snow-drift {
+  0% {
+    opacity: 0;
+    color: #dff9ff;
+    filter: blur(7px) brightness(1.7) saturate(.55);
+    transform: translate3d(var(--snow-x), -.62em, 0) rotate(var(--snow-r)) scale(.72);
+    text-shadow: 0 0 .3em rgba(166,235,255,.85);
+  }
+  22% {
+    opacity: .48;
+    color: #dff8ff;
+    filter: blur(2.8px) brightness(1.48) saturate(.68);
+    transform: translate3d(calc(var(--snow-x) * .58), -.28em, 0) rotate(calc(var(--snow-r) * .55)) scale(.87);
+  }
+  52% {
+    opacity: 1;
+    color: var(--scene-accent, #ef6f91);
+    filter: blur(0) brightness(1.12);
+    transform: translate3d(0, .045em, 0) rotate(0) scale(1.045);
+  }
+  72% {
+    color: var(--scene-accent, #ef6f91);
+    filter: none;
+    transform: translate3d(.02em, -.025em, 0) rotate(.35deg) scale(.99);
+    text-shadow: 0 .08em .08em rgba(82,25,43,.28);
+  }
+  100% {
+    opacity: 1;
+    color: var(--scene-accent, #ef6f91);
+    filter: none;
+    transform: translate3d(0,0,0) rotate(0) scale(1);
+    text-shadow: 0 .08em .08em rgba(82,25,43,.28);
+  }
+}
+
+@keyframes gqai-scene-snow-spark {
+  0%, 8% { opacity: 0; transform: translate(-.55em,-.6em) rotate(-35deg) scale(.3); }
+  28% { opacity: 1; transform: translate(-.2em,-.22em) rotate(8deg) scale(1.15); }
+  62% { opacity: .62; transform: translate(.18em,.13em) rotate(46deg) scale(.72); }
+  100% { opacity: 0; transform: translate(.48em,.52em) rotate(90deg) scale(.28); }
+}
+
+@keyframes gqai-scene-snow-specks {
+  0% { opacity: 0; transform: translate(-.18em,-.72em) scale(.45); filter: blur(1px); }
+  22% { opacity: .95; }
+  68% { opacity: .46; transform: translate(.2em,.08em) scale(1); filter: blur(0); }
+  100% { opacity: 0; transform: translate(.5em,.58em) scale(.55); filter: blur(1.2px); }
+}
+
+@keyframes gqai-scene-heart-fall {
+  0% { opacity: 0; transform: translate3d(0,-8vh,0) rotate(0) scale(.6); }
+  12% { opacity: .95; }
+  76% { opacity: .82; }
+  100% { opacity: 0; transform: translate3d(var(--drift),115vh,0) rotate(300deg) scale(1.15); }
+}
+
+@keyframes gqai-scene-leaf-fall {
+  0% { opacity: 0; transform: translate3d(0,-10vh,0) rotate(0); }
+  8% { opacity: .95; }
+  90% { opacity: .9; }
+  100% { opacity: 0; transform: translate3d(var(--drift),116vh,0) rotate(620deg); }
+}

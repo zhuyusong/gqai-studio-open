@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GQAI Studio · 信息流混剪</title><link rel="stylesheet" href="/assets/styles.css"><link rel="stylesheet" href="/assets/feed-mix.css"></head>
+<body><div class="app-shell">
+<header class="topbar"><div class="project-identity"><span class="live-dot"></span><div><strong>信息流混剪</strong><small>素材组合与批量导出</small></div></div><a class="button button-light" href="/materials?pick=feed-mix">素材库</a></header>
+<main class="mix-main">
+<section class="mix-intro"><div><h1>批量混剪</h1><p>按开头、卖点、效果、结尾组合视频。检查方案，再批量导出。</p></div></section>
+<div id="mixStatus" role="status" aria-live="polite"></div>
+<div class="mix-layout"><section class="card mix-pool"><div class="mix-section-title"><h2>1. 已选素材</h2><a id="mixChooseMaterials" class="button button-dark" href="/materials?pick=feed-mix">从素材库选择</a></div>
+<div class="mix-toolbar"><span id="mixSelectedCount">已选 0 个</span></div>
+<p class="mix-help">在素材库中选择视频，并设置开头、卖点、效果、结尾或通用分组。</p>
+<div id="mixMaterials" class="mix-materials"></div><p id="mixEmpty" class="mix-empty" hidden>尚未选择视频，请从素材库选择。</p>
+</section>
+<section class="card mix-rules"><h2>2. 设置混剪规则</h2><form id="mixForm">
+<div class="mix-fields"><label>成片时长（秒）<input name="duration" type="number" min="3" max="180" step="1" value="20" required></label><label>生成数量（条）<input name="count" type="number" min="1" max="30" value="3" required></label>
+<label>单段最长（秒）<input name="clip_duration" type="number" min="0.5" max="10" step="0.5" value="3" required></label><label>单素材占比上限<select name="max_source_ratio"><option value="0.6">60%</option><option value="0.4">40%</option><option value="1">100%（少量素材）</option></select></label>
+<label>画面比例<select name="orientation"><option value="portrait">竖屏 9:16 · 720p</option><option value="landscape">横屏 16:9 · 720p</option></select></label><label>画面适配<select name="fit"><option value="contain">完整显示，留边</option><option value="cover">铺满画面，裁边</option></select></label>
+<label>素材重合上限<select name="similarity_limit"><option value="0.85">85% · 常规</option><option value="0.65">65% · 严格</option><option value="0.95">95% · 宽松</option></select></label><label>背景音乐<select id="mixBgm" name="bgm_id"><option value="">不添加</option></select></label></div>
+<div class="mix-audio"><label><input name="keep_audio" type="checkbox"> 保留素材原声</label><label>BGM 音量 <input name="bgm_volume" type="range" min="0" max="1" step="0.01" value="0.18"><output id="mixVolume">18%</output></label></div>
+<label class="mix-wide">标题变体（可选，每行一个，逐条轮换）<textarea name="titles" rows="2" placeholder="输入不同开头或卖点标题"></textarea></label>
+<label class="mix-wide">字幕（可选，每行一句，按总时长均匀分配）<textarea name="captions" rows="3" placeholder="粘贴这组视频共用的字幕"></textarea></label>
+<p class="mix-help">去重会检查素材时间段重合与成片画面相似度。相似成片最多重排三次；</p>
+<button id="mixPlan" type="submit" class="button button-dark">生成混剪方案</button>
+</form></section></div>
+<section class="card mix-results"><div class="mix-section-title"><div><h2>3. 检查方案与导出</h2><p id="mixBatchHint" class="mix-help">生成方案后，可以查看每条视频使用的素材及截取位置。</p></div><div class="mix-actions"><button id="mixRender" class="button button-dark" disabled>批量导出</button><button id="mixCancel" class="button button-light" hidden>取消导出</button><a id="mixArchive" class="button button-light" hidden download>下载已完成合集</a></div></div>
+<label class="mix-history">本机历史任务<select id="mixHistory"><option value="">暂无任务</option></select></label>
+<div id="mixItems" class="mix-items"></div></section>
+</main></div>
+<dialog id="mixPreview"><div class="mix-section-title"><strong id="mixPreviewName"></strong><button id="mixClosePreview" class="button button-light">关闭</button></div><video id="mixVideo" controls playsinline></video></dialog>
+<script src="/assets/feed-mix.js"></script></body></html>

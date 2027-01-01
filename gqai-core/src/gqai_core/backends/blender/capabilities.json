@@ -1,0 +1,21 @@
+{
+  "schema": "effect-capabilities-1.0",
+  "runtime": "Blender 5.2 LTS / Aperture 1.0",
+  "effects": {
+    "QUESTION_PUNCH_CRT@1": ["text", "start_scale", "peak_scale", "animation_frames", "scanline_alpha", "font_size", "position"],
+    "SHRINK_FRAME@1": ["scale", "position", "fade_frames", "background"],
+    "DYNAMIC_INFO_CARD@1": ["title", "items", "reveal_frames", "pip_scale", "pip_position", "circle_radius", "background"],
+    "KEYWORD_PUNCH@1": ["text", "font_size", "start_scale", "peak_scale", "settle_scale", "animation_frames", "position"],
+    "FACTOR_LIST@1": ["items", "reveal_frames", "video_scale", "video_position", "text_x", "text_y", "line_gap"],
+    "FUNNY_FACE@1": ["scale_x", "scale_y", "position", "label", "accent", "fade_frames"],
+    "TRANSITION_FADE@1": ["from_scale", "to_scale", "fade_frames"],
+    "QUESTION_PUNCH_CRT@2": ["text", "video_scale", "video_center", "scanline_alpha", "scanline_pitch_px", "chromatic_offset_px", "vignette_opacity", "font_size", "position"],
+    "CENTERED_INSET_BLACK@2": ["video_scale", "video_position", "background"],
+    "THREE_QUESTION_PAPER_CARD@2": ["items", "reveal_frames", "item_positions", "font_size", "pip_scale", "pip_position", "circle_radius", "background_base", "texture_strength"],
+    "UNCERTAINTY_KEYWORD_OVERLAY@2": ["text", "font_size", "start_scale", "peak_scale", "settle_scale", "animation_frames", "split_distance_px", "position"],
+    "ABILITY_STAGGERED_STACK@2": ["items", "reveal_frames", "video_scale", "video_position", "item_positions", "font_size"],
+    "LOCAL_FACE_COMEDY_WARP@2": ["video_scale", "video_position", "face_scale_x", "face_scale_y", "face_center", "face_radius", "face_feather", "sweat_position", "sweat_scale"],
+    "DOUBAO_REFERENCE_EVENT@1": ["kind", "layers", "font_size", "fill", "background", "keyframes", "face_region", "face_feather"],
+    "MODEL_REFERENCE_EVENT@1": ["kind", "layers", "font_size", "fill", "background", "keyframes", "face_region", "face_feather"]
+  }
+}

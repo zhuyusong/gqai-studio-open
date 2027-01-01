@@ -1,0 +1,125 @@
+/*
+ * Adapted from MiMoType index.html at revision
+ * 8ee4346933cc701bb6f7920f1c69e1e2fe7852c2.
+ * Upstream declares the project MIT licensed. See MIMOTYPE-NOTICE.md.
+ */
+
+.gqai-mimotype-text {
+  position: absolute;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: center;
+  font-family: system-ui, sans-serif;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  perspective: 800px;
+  transform: translate(-50%, -50%);
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.82);
+}
+
+.gqai-mimotype-char {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+  animation-fill-mode: both;
+  animation-timing-function: ease-out;
+  animation-play-state: paused;
+}
+
+.gqai-reference-text {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  overflow: visible;
+  font-family: "GQAI Reference CJK", sans-serif;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-shadow: 0 3px 4px #000000, 0 0 2px #000000;
+}
+
+@font-face {
+  font-family: "GQAI Reference CJK";
+  src: local("Noto Sans SC Bold");
+  font-weight: 900;
+}
+
+/* Reference handoffs with no observed animation remain fully opaque from frame one. */
+@keyframes gqai-mimo-static {
+  from, to { opacity: 1; transform: none; filter: none; }
+}
+
+@keyframes gqai-mimo-wave {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
+}
+
+@keyframes gqai-mimo-bounce {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  30% { transform: translateY(-28px) scaleY(1); }
+  50% { transform: translateY(0) scaleY(.85) scaleX(1.1); }
+  65% { transform: translateY(-10px) scaleY(1); }
+}
+
+@keyframes gqai-mimo-scramble {
+  0% { transform: rotate(0) scale(1); opacity: 1; }
+  25% { transform: rotate(90deg) scale(.5); opacity: .3; }
+  50% { transform: rotate(180deg) scale(0); opacity: 0; }
+  75% { transform: rotate(270deg) scale(.5); opacity: .3; }
+  100% { transform: rotate(360deg) scale(1); opacity: 1; }
+}
+
+@keyframes gqai-mimo-glitch {
+  0%, 100% { transform: translate(0); filter: none; }
+  10% { transform: translate(-3px, 2px); filter: hue-rotate(90deg); }
+  20% { transform: translate(3px, -2px); filter: hue-rotate(180deg); }
+  30% { transform: translate(0); filter: none; }
+}
+
+@keyframes gqai-mimo-typewriter {
+  0% { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gqai-mimo-slide-up {
+  0% { opacity: 0; transform: translateY(40px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gqai-mimo-slide-left {
+  0% { opacity: 0; transform: translateX(40px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes gqai-mimo-rotate-in {
+  0% { opacity: 0; transform: rotate(-90deg) scale(.5); }
+  100% { opacity: 1; transform: rotate(0) scale(1); }
+}
+
+@keyframes gqai-mimo-flip-in {
+  0% { opacity: 0; transform: rotateX(90deg); }
+  100% { opacity: 1; transform: rotateX(0); }
+}
+
+@keyframes gqai-mimo-fade-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes gqai-mimo-fade-scale {
+  0% { opacity: 0; transform: scale(0); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes gqai-mimo-shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
+  20%, 40%, 60%, 80% { transform: translateX(4px); }
+}
+
+@keyframes gqai-mimo-cascade {
+  0% { opacity: 0; transform: translateY(-20px) rotateX(40deg); }
+  100% { opacity: 1; transform: translateY(0) rotateX(0); }
+}

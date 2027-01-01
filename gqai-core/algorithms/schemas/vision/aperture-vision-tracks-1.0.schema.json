@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aperture.local/schemas/aperture-vision-tracks-1.0.json",
+  "title": "Aperture face measurement tracks 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "video", "coordinate_system", "runtime", "policy", "tracks"],
+  "properties": {
+    "schema": {"const": "aperture-vision-tracks-1.0"},
+    "video": {
+      "type": "object",
+      "required": ["source_sha256", "width", "height", "fps", "frame_count", "frame_contract"],
+      "properties": {
+        "source_sha256": {"type": "string", "pattern": "^[0-9a-fA-F]{64}$"},
+        "width": {"type": "integer", "minimum": 1},
+        "height": {"type": "integer", "minimum": 1},
+        "fps": {
+          "type": "object",
+          "required": ["numerator", "denominator"],
+          "properties": {
+            "numerator": {"type": "integer", "minimum": 1},
+            "denominator": {"type": "integer", "minimum": 1}
+          }
+        },
+        "frame_count": {"type": "integer", "minimum": 1},
+        "frame_contract": {"const": "zero-based half-open [start, end)"}
+      }
+    },
+    "coordinate_system": {
+      "type": "object",
+      "required": ["origin", "units"],
+      "properties": {
+        "origin": {"const": "top-left"},
+        "units": {"const": "normalized-image"}
+      }
+    },
+    "runtime": {"type": "object"},
+    "policy": {
+      "type": "object",
+      "required": ["measurement_only", "selects_effects", "low_confidence_threshold", "max_interpolation_gap_frames"],
+      "properties": {
+        "measurement_only": {"const": true},
+        "selects_effects": {"const": false},
+        "low_confidence_threshold": {"type": "number", "minimum": 0, "maximum": 1},
+        "max_interpolation_gap_frames": {"type": "integer", "minimum": 0}
+      }
+    },
+    "tracks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["track_id", "frame_range", "samples"],
+        "properties": {
+          "track_id": {"type": "string", "pattern": "^face-[0-9]+$"},
+          "frame_range": {
+            "type": "array", "minItems": 2, "maxItems": 2,
+            "prefixItems": [{"type": "integer", "minimum": 0}, {"type": "integer", "minimum": 1}]
+          },
+          "samples": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["frame_index", "timestamp_ms", "measurement", "trajectory"],
+              "properties": {
+                "frame_index": {"type": "integer", "minimum": 0},
+                "timestamp_ms": {"type": "integer", "minimum": 0},
+                "measurement": {"$ref": "#/$defs/measurement"},
+                "trajectory": {"$ref": "#/$defs/trajectory"}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "point": {
+      "type": "array", "minItems": 3, "maxItems": 3,
+      "prefixItems": [{"type": "number", "minimum": 0, "maximum": 1}, {"type": "number", "minimum": 0, "maximum": 1}, {"type": "number"}]
+    },
+    "geometry": {
+      "type": "object",
+      "required": ["bbox_norm", "landmarks_norm", "head_rotation_deg"],
+      "properties": {
+        "bbox_norm": {
+          "type": "array", "minItems": 4, "maxItems": 4,
+          "prefixItems": [
+            {"type": "number", "minimum": 0, "maximum": 1},
+            {"type": "number", "minimum": 0, "maximum": 1},
+            {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+            {"type": "number", "exclusiveMinimum": 0, "maximum": 1}
+          ]
+        },
+        "landmarks_norm": {
+          "type": "object",
+          "required": ["forehead", "chin", "nose_tip", "right_eye_outer", "right_eye_inner", "left_eye_inner", "left_eye_outer", "mouth_right", "mouth_left"],
+          "properties": {
+            "forehead": {"$ref": "#/$defs/point"}, "chin": {"$ref": "#/$defs/point"},
+            "nose_tip": {"$ref": "#/$defs/point"}, "right_eye_outer": {"$ref": "#/$defs/point"},
+            "right_eye_inner": {"$ref": "#/$defs/point"}, "left_eye_inner": {"$ref": "#/$defs/point"},
+            "left_eye_outer": {"$ref": "#/$defs/point"}, "mouth_right": {"$ref": "#/$defs/point"},
+            "mouth_left": {"$ref": "#/$defs/point"}
+          }
+        },
+        "head_rotation_deg": {
+          "type": "object", "required": ["yaw", "pitch", "roll"],
+          "properties": {"yaw": {"type": "number"}, "pitch": {"type": "number"}, "roll": {"type": "number"}}
+        }
+      }
+    },
+    "measurement": {
+      "type": "object", "required": ["status", "confidence", "geometry"],
+      "properties": {
+        "status": {"enum": ["detected", "low_confidence", "missing"]},
+        "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "geometry": {"oneOf": [{"$ref": "#/$defs/geometry"}, {"type": "null"}]}
+      }
+    },
+    "trajectory": {
+      "type": "object", "required": ["status", "confidence", "geometry"],
+      "properties": {
+        "status": {"enum": ["measured", "interpolated", "held", "missing"]},
+        "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "geometry": {"oneOf": [{"$ref": "#/$defs/geometry"}, {"type": "null"}]}
+      }
+    }
+  }
+}
